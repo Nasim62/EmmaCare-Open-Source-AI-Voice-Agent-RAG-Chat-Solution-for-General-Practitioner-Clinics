@@ -1,0 +1,16 @@
+﻿# Python
+**/__pycache__/
+**/*.py[cod]
+venv/
+agent/venv/
+agent/faiss_index_dir/
+agent/models/
+*.env
+
+# Node
+backend/node_modules/
+frontend/node_modules/
+package-lock.json
+
+# VSCode
+.vscode/
