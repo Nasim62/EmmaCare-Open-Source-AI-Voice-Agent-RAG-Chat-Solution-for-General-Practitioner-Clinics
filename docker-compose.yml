@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: yourpass
+      MYSQL_DATABASE: voicechat
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    env_file: .env
+    depends_on:
+      - db
+
+  agent:
+    build: ./agent
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./faiss_index.bin:/app/faiss_index.bin
+      - ./models:/app/models
+    env_file: .env
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
